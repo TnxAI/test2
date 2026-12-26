@@ -1,0 +1,10 @@
+name: Test Access
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Maktabkhooneh
+        run: curl -v --max-time 10 https://maktabkhooneh.org 2>&1 | tail -30
+      - name: Test Telegram
+        run: curl -v --max-time 10 https://api.telegram.org 2>&1 | tail -30
